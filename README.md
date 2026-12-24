@@ -26,7 +26,7 @@ Akun uji: `admin@portal.ac.id` / `password123` (admin) · `editor@portal.ac.id` 
 ```bash
 php artisan test
 ```
-25 feature test lulus (160 assertion).
+28 feature test lulus (185 assertion).
 
 ## Dokumentasi
 - [`docs/PRD.md`](docs/PRD.md) — Product Requirement Document

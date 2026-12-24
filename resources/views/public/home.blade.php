@@ -146,7 +146,7 @@
                             <img src="{{ app(\App\Services\PortalStorage::class)->url($item->image_path) }}" alt="{{ $item->title }}" class="h-40 w-full object-cover">
                         @else
                             <div class="flex h-32 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400">
-                                <x-icon name="news" class="h-12 w-12" :stroke="1.4" />
+                                <x-icon :name="\App\Support\ContentIcon::forNews($item->category)" class="h-12 w-12" :stroke="1.4" />
                             </div>
                         @endif
                         <div class="p-5">

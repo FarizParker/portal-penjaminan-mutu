@@ -48,7 +48,7 @@ Buka `http://localhost:8000`.
 php artisan migrate:fresh --seed
 php artisan test
 ```
-Hasil aktual: **25 test lulus (160 assertion)** mencakup login admin/editor, 403 editor pada manajemen pengguna, akses & unduh dokumen publik, penolakan draft, pencarian/filter, validasi, CRUD, render seluruh halaman, dan integrasi Supabase Storage.
+Hasil aktual: **28 test lulus (185 assertion)** mencakup login admin/editor, 403 editor pada manajemen pengguna, akses & unduh dokumen publik, penolakan draft, pencarian/filter, validasi, CRUD, render seluruh halaman, integrasi Supabase Storage, dan pemetaan ikon konten.
 
 ## 4. Supabase (Versi Online)
 

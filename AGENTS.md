@@ -25,7 +25,7 @@ app/
   Http/Requests/               # Validasi server per modul
   Models/                      # #[Fillable] Laravel 13 + scope published()/search()/filter()
   Services/PortalStorage.php   # Abstraksi lokal vs Supabase Storage
-  Support/                     # SlugHelper, SamplePdf
+  Support/                     # SlugHelper, SamplePdf, ContentIcon
 bootstrap/app.php              # Registrasi alias middleware 'role'
 config/services.php            # services.supabase (data_api_enabled => false)
 database/migrations/           # users + 6 tabel konten
@@ -35,7 +35,7 @@ resources/views/public/        # Halaman publik (tanpa login)
 resources/views/admin/         # Dashboard + CRUD
 resources/views/auth/          # login.blade.php
 routes/web.php                 # Rute publik, login, /admin/*
-tests/Feature/                 # 25 feature test
+tests/Feature/                 # 28 feature test
 docs/                          # PRD, prompt-*, PANDUAN
 design/                        # Ekspor desain Stitch / spesifikasi visual
 ```

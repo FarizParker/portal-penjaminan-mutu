@@ -10,12 +10,13 @@
     @else
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($programs as $program)
+                @php($programIcon = \App\Support\ContentIcon::forStudyProgram($program->name, $program->faculty))
                 <article class="card flex flex-col overflow-hidden transition hover:shadow-md">
                     @if($program->image_path)
                         <img src="{{ app(\App\Services\PortalStorage::class)->url($program->image_path) }}" alt="{{ $program->name }}" class="h-40 w-full object-cover">
                     @else
                         <div class="flex h-32 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400">
-                            <x-icon name="study-program" class="h-14 w-14" :stroke="1.4" />
+                            <x-icon :name="$programIcon" class="h-14 w-14" :stroke="1.4" />
                         </div>
                     @endif
                     <div class="flex flex-1 flex-col p-5">
@@ -23,7 +24,8 @@
                             <x-badge tone="navy">{{ $program->degree }}</x-badge>
                             @if($program->accreditation)<x-badge tone="gold">Akreditasi {{ $program->accreditation }}</x-badge>@endif
                         </div>
-                        <h2 class="mt-3 text-base font-bold text-navy-950">
+                        <h2 class="mt-3 flex items-start gap-2.5 text-base font-bold text-navy-950">
+                            <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-100 text-amber-700"><x-icon :name="$programIcon" class="h-5 w-5" /></span>
                             <a href="{{ route('study-programs.show', $program->slug) }}" class="hover:text-navy-700">{{ $program->name }}</a>
                         </h2>
                         <p class="mt-1 text-xs text-ink-600">{{ $program->faculty }} @if($program->code) · Kode {{ $program->code }} @endif</p>

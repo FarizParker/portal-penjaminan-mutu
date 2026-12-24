@@ -10,16 +10,18 @@
     @else
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($news as $item)
+                @php($newsIcon = \App\Support\ContentIcon::forNews($item->category))
                 <article class="card flex flex-col overflow-hidden transition hover:shadow-md">
                     @if($item->image_path)
                         <img src="{{ app(\App\Services\PortalStorage::class)->url($item->image_path) }}" alt="{{ $item->title }}" class="h-44 w-full object-cover">
                     @else
                         <div class="flex h-36 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400">
-                            <x-icon name="news" class="h-14 w-14" :stroke="1.4" />
+                            <x-icon :name="$newsIcon" class="h-14 w-14" :stroke="1.4" />
                         </div>
                     @endif
                     <div class="flex flex-1 flex-col p-5">
                         <div class="flex flex-wrap items-center gap-2 text-xs text-ink-600">
+                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gold-100 text-amber-700"><x-icon :name="$newsIcon" class="h-4 w-4" /></span>
                             <x-badge tone="gold">{{ $item->category }}</x-badge>
                             <span>{{ $item->published_at?->translatedFormat('d M Y') }}</span>
                         </div>
