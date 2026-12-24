@@ -2,7 +2,7 @@
 
 @section('title', $document->title.' · '.$settings->site_name)
 @section('content')
-<x-page-header :eyebrow="$document->document_type" :title="$document->title"
+<x-page-header :eyebrow="$document->document_type" icon="document" :title="$document->title"
     :subtitle="'Dipublikasikan pada '.$document->published_at?->translatedFormat('d F Y')" />
 
 <section class="container-portal grid gap-8 py-12 lg:grid-cols-3">
@@ -20,7 +20,7 @@
             <div class="mt-7 rounded-xl border border-gold-400/40 bg-gold-100/60 p-5">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-3">
-                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-xl text-gold-400">📄</span>
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><x-icon name="document" class="h-6 w-6" /></span>
                         <div class="min-w-0">
                             <p class="truncate text-sm font-bold text-navy-950">{{ $document->file_name }}</p>
                             <p class="text-xs text-ink-600">

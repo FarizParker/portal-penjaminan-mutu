@@ -12,8 +12,8 @@
     <div class="bg-navy-950 text-slate-200 text-xs">
         <div class="container-portal flex flex-wrap items-center justify-between gap-2 py-2">
             <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-                @if($settings->address)<span class="inline-flex items-center gap-1.5">📍 {{ $settings->address }}</span>@endif
-                @if($settings->email)<a href="mailto:{{ $settings->email }}" class="inline-flex items-center gap-1.5 hover:text-gold-400">✉ {{ $settings->email }}</a>@endif
+                @if($settings->address)<span class="inline-flex items-center gap-1.5"><x-icon name="location" class="h-3.5 w-3.5" /> {{ $settings->address }}</span>@endif
+                @if($settings->email)<a href="mailto:{{ $settings->email }}" class="inline-flex items-center gap-1.5 hover:text-gold-400"><x-icon name="mail" class="h-3.5 w-3.5" /> {{ $settings->email }}</a>@endif
             </div>
             <a href="{{ route('login') }}" class="font-semibold text-gold-400 hover:text-gold-500">Masuk Administrator</a>
         </div>
@@ -115,10 +115,10 @@
             <div>
                 <h3 class="text-sm font-bold text-white">Kontak</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                    @if($settings->address)<li>📍 {{ $settings->address }}</li>@endif
-                    @if($settings->phone)<li>☎ {{ $settings->phone }}</li>@endif
-                    @if($settings->email)<li>✉ {{ $settings->email }}</li>@endif
-                    @if($settings->office_hours)<li>🕒 {{ $settings->office_hours }}</li>@endif
+                    @if($settings->address)<li class="flex items-start gap-2"><x-icon name="location" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" /> <span>{{ $settings->address }}</span></li>@endif
+                    @if($settings->phone)<li class="flex items-start gap-2"><x-icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" /> <span>{{ $settings->phone }}</span></li>@endif
+                    @if($settings->email)<li class="flex items-start gap-2"><x-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" /> <span>{{ $settings->email }}</span></li>@endif
+                    @if($settings->office_hours)<li class="flex items-start gap-2"><x-icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400" /> <span>{{ $settings->office_hours }}</span></li>@endif
                 </ul>
             </div>
         </div>

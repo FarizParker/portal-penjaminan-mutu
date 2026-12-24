@@ -2,7 +2,7 @@
 
 @section('title', $announcement->title.' · '.$settings->site_name)
 @section('content')
-<x-page-header :eyebrow="$announcement->category" :title="$announcement->title" :subtitle="'Dipublikasikan pada '.$announcement->published_at?->translatedFormat('d F Y')" />
+<x-page-header :eyebrow="$announcement->category" icon="announcement" :title="$announcement->title" :subtitle="'Dipublikasikan pada '.$announcement->published_at?->translatedFormat('d F Y')" />
 
 <section class="container-portal py-12">
     <div class="mx-auto max-w-3xl card p-6 sm:p-10">

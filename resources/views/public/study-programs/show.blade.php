@@ -2,7 +2,7 @@
 
 @section('title', $program->name.' · '.$settings->site_name)
 @section('content')
-<x-page-header :eyebrow="$program->degree" :title="$program->name" :subtitle="$program->faculty" />
+<x-page-header :eyebrow="$program->degree" icon="study-program" :title="$program->name" :subtitle="$program->faculty" />
 
 <section class="container-portal py-12">
     <div class="grid gap-8 lg:grid-cols-3">

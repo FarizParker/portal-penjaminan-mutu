@@ -2,7 +2,7 @@
 
 @section('title', 'Dokumen Mutu & Akreditasi · '.$settings->site_name)
 @section('content')
-<x-page-header eyebrow="Modul Penjaminan Mutu" title="Dokumen Mutu & Akreditasi"
+<x-page-header eyebrow="Modul Penjaminan Mutu" icon="document" title="Dokumen Mutu & Akreditasi"
     subtitle="Katalog resmi kebijakan, standar, manual SPMI, laporan evaluasi, serta sertifikat akreditasi institusi dan program studi. Semua dokumen terpublikasi dapat diunduh tanpa login." />
 
 <section class="container-portal py-10 sm:py-12" x-data="{ filtersOpen: false }">

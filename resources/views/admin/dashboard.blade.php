@@ -12,15 +12,15 @@
 
 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     @foreach([
-        ['Total Dokumen', $stats['documents'], 'Terbit: '.$stats['published_documents'].' · Draft: '.$stats['draft_documents'], route('admin.documents.index'), '📄'],
-        ['Berita', $stats['news'], 'Artikel & kegiatan', route('admin.news.index'), '📰'],
-        ['Pengumuman', $stats['announcements'], 'Pemberitahuan resmi', route('admin.announcements.index'), '📢'],
-        ['Program Studi', $stats['programs'], 'Data akreditasi prodi', route('admin.study-programs.index'), '🎓'],
-        ['Fasilitas', $stats['facilities'], 'Sarana & prasarana', route('admin.facilities.index'), '🏛️'],
-        ['Akun Pengguna', $stats['users'], auth()->user()->isAdmin() ? 'Admin & editor' : 'Hanya admin yang mengelola', auth()->user()->isAdmin() ? route('admin.users.index') : '#', '👥'],
+        ['Total Dokumen', $stats['documents'], 'Terbit: '.$stats['published_documents'].' · Draft: '.$stats['draft_documents'], route('admin.documents.index'), 'document'],
+        ['Berita', $stats['news'], 'Artikel & kegiatan', route('admin.news.index'), 'news'],
+        ['Pengumuman', $stats['announcements'], 'Pemberitahuan resmi', route('admin.announcements.index'), 'announcement'],
+        ['Program Studi', $stats['programs'], 'Data akreditasi prodi', route('admin.study-programs.index'), 'study-program'],
+        ['Fasilitas', $stats['facilities'], 'Sarana & prasarana', route('admin.facilities.index'), 'facility'],
+        ['Akun Pengguna', $stats['users'], auth()->user()->isAdmin() ? 'Admin & editor' : 'Hanya admin yang mengelola', auth()->user()->isAdmin() ? route('admin.users.index') : '#', 'users'],
     ] as [$label, $value, $hint, $url, $icon])
         <a href="{{ $url }}" class="card group flex items-center gap-4 p-5 transition hover:border-navy-700/30 hover:shadow-md">
-            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900/5 text-2xl">{{ $icon }}</span>
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><x-icon :name="$icon" class="h-6 w-6" /></span>
             <div>
                 <p class="text-2xl font-extrabold text-navy-950">{{ $value }}</p>
                 <p class="text-sm font-bold text-ink-900 group-hover:text-navy-700">{{ $label }}</p>

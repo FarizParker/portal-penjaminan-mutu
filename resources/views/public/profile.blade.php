@@ -2,7 +2,7 @@
 
 @section('title', 'Profil · '.$settings->site_name)
 @section('content')
-<x-page-header eyebrow="Tentang Kami" title="Profil & Visi Misi" subtitle="Profil Unit Penjaminan Mutu, visi, misi, serta komitmen institusi dalam menjaga mutu pendidikan." />
+<x-page-header eyebrow="Tentang Kami" icon="profile" title="Profil & Visi Misi" subtitle="Profil Unit Penjaminan Mutu, visi, misi, serta komitmen institusi dalam menjaga mutu pendidikan." />
 
 <section class="container-portal grid gap-8 py-14 lg:grid-cols-3">
     <div class="lg:col-span-2 space-y-8">

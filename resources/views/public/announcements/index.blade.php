@@ -2,7 +2,7 @@
 
 @section('title', 'Pengumuman · '.$settings->site_name)
 @section('content')
-<x-page-header eyebrow="Pemberitahuan" title="Pengumuman" subtitle="Informasi resmi, jadwal audit, dan pemberitahuan terkait penjaminan mutu." />
+<x-page-header eyebrow="Pemberitahuan" icon="announcement" title="Pengumuman" subtitle="Informasi resmi, jadwal audit, dan pemberitahuan terkait penjaminan mutu." />
 
 <section class="container-portal py-12">
     @if($announcements->isEmpty())

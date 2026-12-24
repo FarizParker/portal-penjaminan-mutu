@@ -2,7 +2,7 @@
 
 @section('title', 'Berita · '.$settings->site_name)
 @section('content')
-<x-page-header eyebrow="Informasi" title="Berita & Kegiatan" subtitle="Kabar terbaru seputar penjaminan mutu, akreditasi, dan kegiatan akademik perguruan tinggi." />
+<x-page-header eyebrow="Informasi" icon="news" title="Berita & Kegiatan" subtitle="Kabar terbaru seputar penjaminan mutu, akreditasi, dan kegiatan akademik perguruan tinggi." />
 
 <section class="container-portal py-12">
     @if($news->isEmpty())
@@ -14,7 +14,9 @@
                     @if($item->image_path)
                         <img src="{{ app(\App\Services\PortalStorage::class)->url($item->image_path) }}" alt="{{ $item->title }}" class="h-44 w-full object-cover">
                     @else
-                        <div class="flex h-36 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-4xl text-gold-400">📰</div>
+                        <div class="flex h-36 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400">
+                            <x-icon name="news" class="h-14 w-14" :stroke="1.4" />
+                        </div>
                     @endif
                     <div class="flex flex-1 flex-col p-5">
                         <div class="flex flex-wrap items-center gap-2 text-xs text-ink-600">

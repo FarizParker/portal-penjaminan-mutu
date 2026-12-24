@@ -2,7 +2,7 @@
 
 @section('title', $news->title.' · '.$settings->site_name)
 @section('content')
-<x-page-header :eyebrow="$news->category" :title="$news->title" :subtitle="'Dipublikasikan pada '.$news->published_at?->translatedFormat('d F Y')" />
+<x-page-header :eyebrow="$news->category" icon="news" :title="$news->title" :subtitle="'Dipublikasikan pada '.$news->published_at?->translatedFormat('d F Y')" />
 
 <section class="container-portal grid gap-10 py-12 lg:grid-cols-3">
     <article class="card p-6 sm:p-9 lg:col-span-2">

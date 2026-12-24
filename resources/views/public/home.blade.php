@@ -35,7 +35,7 @@
                 <div class="mt-6 space-y-3">
                     @foreach($documents->take(3) as $doc)
                         <a href="{{ route('documents.show', $doc->slug) }}" class="flex items-center gap-3 rounded-xl border border-white/10 bg-navy-900/70 p-3.5 transition hover:border-gold-400/50">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400">📄</span>
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400"><x-icon name="document" class="h-5 w-5" /></span>
                             <span class="min-w-0 flex-1">
                                 <span class="block truncate text-sm font-semibold text-white">{{ $doc->title }}</span>
                                 <span class="block text-xs text-slate-400">{{ $doc->document_number ?? $doc->category }} · {{ $doc->year }}</span>
@@ -111,7 +111,7 @@
             @forelse($documents as $doc)
                 <article class="card group flex flex-col p-5 transition hover:-translate-y-1 hover:shadow-md">
                     <div class="flex items-start justify-between gap-2">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 text-xl text-amber-700">📄</span>
+                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 text-amber-700"><x-icon name="document" class="h-6 w-6" /></span>
                         <x-badge tone="sky">{{ $doc->year }}</x-badge>
                     </div>
                     <div class="mt-4 space-y-1.5">
@@ -145,7 +145,9 @@
                         @if($item->image_path)
                             <img src="{{ app(\App\Services\PortalStorage::class)->url($item->image_path) }}" alt="{{ $item->title }}" class="h-40 w-full object-cover">
                         @else
-                            <div class="flex h-32 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-3xl text-gold-400">📰</div>
+                            <div class="flex h-32 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400">
+                                <x-icon name="news" class="h-12 w-12" :stroke="1.4" />
+                            </div>
                         @endif
                         <div class="p-5">
                             <div class="flex items-center gap-2 text-xs text-ink-600">

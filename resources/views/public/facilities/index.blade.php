@@ -2,7 +2,7 @@
 
 @section('title', 'Fasilitas · '.$settings->site_name)
 @section('content')
-<x-page-header eyebrow="Sarana & Prasarana" title="Fasilitas Perguruan Tinggi" subtitle="Sarana belajar, laboratorium, dan layanan kampus yang mendukung penyelenggaraan pendidikan bermutu." />
+<x-page-header eyebrow="Sarana & Prasarana" icon="facility" title="Fasilitas Perguruan Tinggi" subtitle="Sarana belajar, laboratorium, dan layanan kampus yang mendukung penyelenggaraan pendidikan bermutu." />
 
 <section class="container-portal py-12">
     @if($facilities->isEmpty())
@@ -14,7 +14,9 @@
                     @if($facility->image_path)
                         <img src="{{ app(\App\Services\PortalStorage::class)->url($facility->image_path) }}" alt="{{ $facility->name }}" class="h-40 w-full object-cover">
                     @else
-                        <div class="flex h-32 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-4xl text-gold-400">🏛️</div>
+                        <div class="flex h-32 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700 text-gold-400">
+                            <x-icon name="facility" class="h-14 w-14" :stroke="1.4" />
+                        </div>
                     @endif
                     <div class="flex flex-1 flex-col p-5">
                         <x-badge tone="sky">{{ $facility->category }}</x-badge>
