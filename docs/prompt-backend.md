@@ -25,7 +25,7 @@ Buat:
 ```
 
 ## Ringkasan Hasil Implementasi
-- **22 feature test** lulus (153 assertion) di `tests/Feature/`.
+- **25 feature test** lulus (160 assertion) di `tests/Feature/`.
 - `quality_documents` memiliki seluruh kolom sesuai PRD; slug unik; publikasi hanya lewat `published()`.
 - Unduhan dokumen draft mengembalikan `404`; editor pada `/admin/pengguna` dan `/admin/profil` mengembalikan `403`.
 - `PortalStorage` memisahkan penyimpanan lokal dan Supabase Storage; `data_api_enabled => false`.

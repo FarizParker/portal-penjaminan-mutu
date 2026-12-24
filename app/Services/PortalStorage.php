@@ -31,7 +31,7 @@ class PortalStorage
                 'apikey' => config('services.supabase.service_role_key'),
                 'x-upsert' => 'true',
             ])->withOptions(['verify' => true])
-                ->attach('file', fopen($file->getRealPath(), 'r'), $filename, $file->getMimeType())
+                ->attach('file', fopen($file->getRealPath(), 'r'), $filename, ['Content-Type' => $file->getMimeType()])
                 ->post($endpoint);
 
             $response->throw();
@@ -50,11 +50,8 @@ class PortalStorage
             return null;
         }
 
-        if ($this->usesSupabase()) {
-            return rtrim(config('services.supabase.url'), '/')
-                .'/storage/v1/object/public/'.$this->bucket().'/'.ltrim($path, '/');
-        }
-
+        // Selalu layani gambar melalui rute aplikasi agar bucket Supabase
+        // dapat tetap bersifat private (dokumen tidak terekspos langsung).
         return route('media.show', ['path' => ltrim($path, '/')]);
     }
 

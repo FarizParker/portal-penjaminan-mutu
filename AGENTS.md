@@ -35,7 +35,7 @@ resources/views/public/        # Halaman publik (tanpa login)
 resources/views/admin/         # Dashboard + CRUD
 resources/views/auth/          # login.blade.php
 routes/web.php                 # Rute publik, login, /admin/*
-tests/Feature/                 # 22 feature test
+tests/Feature/                 # 25 feature test
 docs/                          # PRD, prompt-*, PANDUAN
 design/                        # Ekspor desain Stitch / spesifikasi visual
 ```

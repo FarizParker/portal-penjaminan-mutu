@@ -48,7 +48,7 @@ Buka `http://localhost:8000`.
 php artisan migrate:fresh --seed
 php artisan test
 ```
-Hasil aktual: **22 test lulus (153 assertion)** mencakup login admin/editor, 403 editor pada manajemen pengguna, akses & unduh dokumen publik, penolakan draft, pencarian/filter, validasi, CRUD, dan render seluruh halaman.
+Hasil aktual: **25 test lulus (160 assertion)** mencakup login admin/editor, 403 editor pada manajemen pengguna, akses & unduh dokumen publik, penolakan draft, pencarian/filter, validasi, CRUD, render seluruh halaman, dan integrasi Supabase Storage.
 
 ## 4. Supabase (Versi Online)
 
@@ -81,10 +81,10 @@ php artisan migrate --seed --force
 Pastikan tabel `users`, `site_settings`, `news`, `announcements`, `study_programs`, `facilities`, `quality_documents` muncul di **Table Editor** Supabase.
 
 ### 4.3 Supabase Storage
-1. Buka **Storage → New bucket** dengan nama `portal-assets` (disarankan **private**).
+1. Buka **Storage → New bucket** dengan nama `portal-assets` dan **matikan opsi "Public bucket"** (bucket **private**).
 2. Aplikasi mengunggah berkas ke prefix `documents/`, `news/`, `study-programs/`, `facilities/` melalui `App\Services\PortalStorage` memakai `SUPABASE_SERVICE_ROLE_KEY`.
-3. Unduhan dokumen memakai endpoint unduhan Storage dan mengirim header `Content-Disposition: attachment` ke browser.
-4. Untuk memindahkan berkas lama dari lokal: unggah isi `storage/app/private/` ke bucket `portal-assets` dengan prefix yang sama, lalu ubah `SUPABASE_STORAGE_DRIVER=supabase`.
+3. Unduhan dokumen mengambil objek dari Storage dengan service role lalu mengirim header `Content-Disposition: attachment`; gambar ditampilkan lewat `/media/{path}` yang juga mengambil objek secara privat. Karena bucket private, berkas `draft` **tidak** dapat diakses melalui URL langsung.
+4. Untuk memindahkan berkas lama dari lokal: buka **Storage → Upload** pada bucket `portal-assets`, unggah isi `storage/app/private/` dengan struktur prefix yang sama (`documents/`, `news/`, dll.), lalu ubah `SUPABASE_STORAGE_DRIVER=supabase`.
 
 > Verifikasi: `config/services.php` memiliki `'data_api_enabled' => false`.
 

@@ -116,7 +116,7 @@ Seeder juga membuat pengaturan situs, 3 berita, 3 pengumuman, 4 program studi, 4
 
 ## 7. Kriteria Selesai & Skenario Uji
 
-Minimal 5 feature test; proyek ini menyediakan **22 test** dalam 4 berkas (`AuthAndRoleTest`, `QualityDocumentTest`, `PublicPagesTest`, `AdminPagesTest`) yang mencakup 7 skenario wajib:
+Minimal 5 feature test; proyek ini menyediakan **25 test** dalam 5 berkas (`AuthAndRoleTest`, `QualityDocumentTest`, `PublicPagesTest`, `AdminPagesTest`, `PortalStorageTest`) yang mencakup 7 skenario wajib:
 
 1. Admin dapat login dan membuka dashboard.
 2. Editor dapat login dan membuka dashboard.
