@@ -1,0 +1,50 @@
+{
+  "project": "Portal Penjaminan Mutu Perguruan Tinggi (Project 30)",
+  "breakpoints": {
+    "mobile": 360,
+    "desktop": 1366
+  },
+  "colors": {
+    "navy-950": "#0B1B34",
+    "navy-900": "#13294B",
+    "navy-800": "#1C3A66",
+    "navy-700": "#28508A",
+    "gold-500": "#E9B14B",
+    "gold-400": "#F2C870",
+    "gold-100": "#FBF1DC",
+    "surface": "#F7F8FA",
+    "white": "#FFFFFF",
+    "ink-900": "#111827",
+    "ink-600": "#4B5563",
+    "border": "#E2E8F0",
+    "success": "#10B981",
+    "danger": "#E11D48"
+  },
+  "typography": {
+    "family": "Inter, Plus Jakarta Sans, system-ui, sans-serif",
+    "heading": {
+      "hero": "3.25rem / 700 / -0.02em",
+      "section": "1.5rem / 800",
+      "card": "1rem / 700"
+    },
+    "body": "0.875–1rem / 400 / 1.6"
+  },
+  "radius": {
+    "card": "16px",
+    "button": "10px",
+    "badge": "9999px"
+  },
+  "components": [
+    "topbar-kontak",
+    "navbar-publik",
+    "hero-dual-column",
+    "stat-card",
+    "document-card",
+    "filter-panel",
+    "badge",
+    "pagination",
+    "admin-sidebar",
+    "admin-table",
+    "form-input"
+  ]
+}

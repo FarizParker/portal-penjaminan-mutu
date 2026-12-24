@@ -1,0 +1,33 @@
+# Pustaka & Alat yang Digunakan — Portal Penjaminan Mutu (Project 30)
+
+## Backend (PHP / Composer)
+- PHP 8.3+
+- laravel/framework 13.49.0 — framework utama (Blade, Eloquent, Routing, Auth, Validation, Storage, Testing)
+- laravel/tinker 3.2.0 — REPL untuk inspeksi data & migrasi
+- phpunit/phpunit 12.5.50 — runner feature & unit test
+- fakerphp/faker 1.24.1 — data contoh
+- mockery/mockery 1.6.15 — mocking untuk pengujian
+- nunomaduro/collision 8.10.0 — diagnostik error CLI
+- laravel/pint 1.33.0 — formatter kode PHP
+- laravel/pail 1.3.0 — penampil log real-time
+
+## Frontend (Node / npm)
+- @tailwindcss/vite 4.3.5 — integrasi Tailwind CSS v4 dengan Vite
+- tailwindcss 4.3.5 — utility-first CSS
+- alpinejs 3.17.6 — interaktivitas ringan (menu mobile, panel filter, konfirmasi hapus)
+- vite 7.3.8 — bundler aset
+- laravel-vite-plugin 2.1.0 — integrasi Vite dengan Blade (@vite)
+- axios 1.23.0 — klien HTTP (dependensi scaffold Laravel)
+- concurrently 9.2.5 — menjalankan beberapa proses dev (dependensi scaffold)
+
+## Database & Penyimpanan
+- MySQL (lokal / development)
+- PostgreSQL pada Supabase (online) — koneksi langsung via driver `pgsql` Laravel; **Supabase Data API nonaktif**
+- Supabase Storage REST API — unggah/unduh dokumen & gambar (bucket `portal-assets`)
+- Disk privat Laravel `local` (`storage/app/private`) untuk mode development
+
+## Deployment & Alat Bantu
+- Vercel — hosting aplikasi online
+- GitHub — repositori kode (tanpa `.env`, API key, atau password)
+- Google Stitch + MCP Stitch (Antigravity IDE) — desain & ekspor ke `design/`
+- OpenCode — agen pengembangan kode
