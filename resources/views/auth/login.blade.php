@@ -60,12 +60,6 @@
                     </label>
                     <button type="submit" class="btn-primary w-full !py-3">Masuk</button>
                 </form>
-
-                <div class="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs text-ink-600">
-                    <p class="font-bold text-navy-950">Akun Uji (Data Contoh)</p>
-                    <p class="mt-2">Admin: <code class="font-semibold text-navy-900">admin@portal.ac.id</code> / <code>password123</code></p>
-                    <p class="mt-1">Editor: <code class="font-semibold text-navy-900">editor@portal.ac.id</code> / <code>password123</code></p>
-                </div>
             </div>
         </div>
     </div>

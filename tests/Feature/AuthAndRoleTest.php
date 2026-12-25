@@ -48,6 +48,17 @@ class AuthAndRoleTest extends TestCase
         $this->get(route('admin.dashboard'))->assertOk();
     }
 
+    public function test_login_page_does_not_display_sample_credentials(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Masuk ke Akun')
+            ->assertDontSee('Akun Uji (Data Contoh)')
+            ->assertDontSee('admin@portal.ac.id')
+            ->assertDontSee('editor@portal.ac.id')
+            ->assertDontSee('password123');
+    }
+
     public function test_invalid_credentials_are_rejected(): void
     {
         User::factory()->create([
