@@ -57,14 +57,20 @@ class AdminNewsController extends Controller
         $validated = $request->validated();
         $validated['published_at'] = $validated['status'] === 'published' ? ($news->published_at ?? now()) : null;
 
+        $replacedImage = null;
+
         if ($request->hasFile('image')) {
-            $this->storage->delete($news->image_path);
+            $replacedImage = $news->image_path;
             $validated['image_path'] = $this->storage->upload($request->file('image'), 'images/news');
         } else {
             unset($validated['image']);
         }
 
         $news->update($validated);
+
+        if ($replacedImage) {
+            $this->storage->delete($replacedImage);
+        }
 
         return redirect()->route('admin.news.index')->with('success', 'Berita berhasil diperbarui.');
     }

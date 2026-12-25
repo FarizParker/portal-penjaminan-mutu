@@ -51,14 +51,20 @@ class AdminStudyProgramController extends Controller
         $validated = $request->validated();
         $validated['is_published'] = $request->boolean('is_published', true);
 
+        $replacedImage = null;
+
         if ($request->hasFile('image')) {
-            $this->storage->delete($studyProgram->image_path);
+            $replacedImage = $studyProgram->image_path;
             $validated['image_path'] = $this->storage->upload($request->file('image'), 'images/programs');
         } else {
             unset($validated['image']);
         }
 
         $studyProgram->update($validated);
+
+        if ($replacedImage) {
+            $this->storage->delete($replacedImage);
+        }
 
         return redirect()->route('admin.study-programs.index')->with('success', 'Program studi berhasil diperbarui.');
     }

@@ -51,14 +51,20 @@ class AdminFacilityController extends Controller
         $validated = $request->validated();
         $validated['is_published'] = $request->boolean('is_published', true);
 
+        $replacedImage = null;
+
         if ($request->hasFile('image')) {
-            $this->storage->delete($facility->image_path);
+            $replacedImage = $facility->image_path;
             $validated['image_path'] = $this->storage->upload($request->file('image'), 'images/facilities');
         } else {
             unset($validated['image']);
         }
 
         $facility->update($validated);
+
+        if ($replacedImage) {
+            $this->storage->delete($replacedImage);
+        }
 
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil diperbarui.');
     }

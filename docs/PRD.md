@@ -96,10 +96,16 @@ Minimal 4 tabel utama selain `users` (aktual: 6 tabel utama):
 ## 5. Penyimpanan & Integrasi Supabase
 
 - `App\Services\PortalStorage` menyediakan dua mode:
-  - `SUPABASE_STORAGE_DRIVER=local` → disk privat `local` (`storage/app/private`), berkas dilayani melalui `/media/{path}` dan `/dokumen/{slug}/unduh`.
-  - `SUPABASE_STORAGE_DRIVER=supabase` → unggah/unduh/hapus melalui Supabase Storage REST API ke bucket `SUPABASE_STORAGE_BUCKET` (default `portal-assets`).
-- **Supabase Data API dinonaktifkan** (`services.supabase.data_api_enabled = false`); koneksi PostgreSQL memakai driver `pgsql` Laravel langsung (host DB Project Supabase, port 5432, SSL`.
-- Kredensial hanya disimpan di `.env` ( lokal / Vercel Environment Variables ) dan **tidak pernah** dimasukkan ke Git.
+  - `SUPABASE_STORAGE_DRIVER=local` → disk privat `local` (`storage/app/private`), berkas dilayani melalui `/media/{path}` dan `/dokumen/{slug}/unduh`. Hanya untuk pengembangan lokal.
+  - `SUPABASE_STORAGE_DRIVER=supabase` → unggah/unduh/hapus melalui Supabase Storage REST API ke **dua bucket privat**:
+    - `quality-documents` (`SUPABASE_BUCKET_DOCUMENTS`) untuk dokumen mutu & akreditasi dengan prefix path `documents/...`.
+    - `website-images` (`SUPABASE_BUCKET_IMAGES`) untuk gambar website dengan prefix `images/news/...`, `images/programs/...`, `images/facilities/...`.
+  - Pemilihan bucket otomatis berdasarkan prefix path (`images/` → `website-images`, lainnya → `quality-documents`). `file_path` pada `quality_documents` menyimpan path relatif di bucket (bukan path absolut filesystem).
+  - Bila driver `supabase` dipilih tetapi `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` kosong, aplikasi melempar error (tidak diam-diam menulis ke disk lokal). Objek yang tidak ditemukan di Storage menghasilkan HTTP 404.
+  - Kedua bucket bersifat private dan selalu dilayani lewat rute aplikasi (`/dokumen/{slug}/unduh` dan `/media/{path}`); tidak pernah memakai URL `/object/public/`.
+- **Supabase Data API dinonaktifkan** (`services.supabase.data_api_enabled = false`); koneksi PostgreSQL memakai driver `pgsql` Laravel langsung (host DB Project Supabase, port 5432, SSL `require`; mendukung `DB_URL` dan `DB_SSLMODE`).
+- Kredensial hanya disimpan di `.env` (lokal / Vercel Environment Variables) dan **tidak pernah** dimasukkan ke Git.
+- Deploy online memakai Vercel Container Runtime (`Dockerfile` + `Caddyfile` + FrankenPHP), dengan migration dijalankan sekali sebagai proses release (lihat `docs/vercel-deployment.md` dan `docs/database-migration.md`).
 
 ---
 
@@ -116,7 +122,7 @@ Seeder juga membuat pengaturan situs, 3 berita, 3 pengumuman, 4 program studi, 4
 
 ## 7. Kriteria Selesai & Skenario Uji
 
-Minimal 5 feature test; proyek ini menyediakan **28 test** dalam 6 berkas (`AuthAndRoleTest`, `QualityDocumentTest`, `PublicPagesTest`, `AdminPagesTest`, `PortalStorageTest`, `ContentIconTest`) yang mencakup 7 skenario wajib:
+Minimal 5 feature test; proyek ini menyediakan **48 test (284 assertion)** dalam 10 berkas (`AuthAndRoleTest`, `QualityDocumentTest`, `PublicPagesTest`, `AdminPagesTest`, `PortalStorageTest`, `SupabaseStorageIntegrationTest`, `DatabaseSeederTest`, `HealthCheckTest`, `ContentIconTest`, `ExampleTest`) yang mencakup 7 skenario wajib:
 
 1. Admin dapat login dan membuka dashboard.
 2. Editor dapat login dan membuka dashboard.
@@ -129,14 +135,16 @@ Minimal 5 feature test; proyek ini menyediakan **28 test** dalam 6 berkas (`Auth
 Kriteria tambahan:
 - ✅ Responsif pada lebar **360 px** (mobile, menu hamburger Alpine.js) dan **1366 px** (desktop).
 - ✅ Validasi sisi server, paginasi, slug unik pada seluruh konten publik.
-- ✅ `php artisan test` lulus seluruhnya.
+- ✅ Health check `GET /health` → HTTP 200 `{"status":"ok"}` tanpa login dan tanpa query database.
+- ✅ `php artisan test` lulus seluruhnya (diuji lokal dengan SQLite in-memory + `Http::fake` untuk Supabase Storage).
 - ✅ Tidak ada `.env`, API key, atau password yang di-commit ke GitHub.
+- ⏳ Koneksi nyata ke PostgreSQL Supabase, upload/unduh/delete bucket nyata, build image Docker, dan deploy Vercel **belum diuji** karena membutuhkan kredensial/akses akun serta Docker/Vercel CLI (status: `MENUNGGU KONFIGURASI`).
 
 ---
 
 ## 8. Alur Deployment
 
-1. **Lokal**: MySQL + `php artisan migrate --seed` + `npm run build` + `php artisan serve`.
-2. **Supabase**: buat project, **nonaktifkan Data API**, jalankan `php artisan migrate --seed` dengan `DB_CONNECTION=pgsql`, buat bucket Storage `portal-assets` (private), isi variabel `SUPABASE_*`.
+1. **Lokal**: MySQL/SQLite + `php artisan migrate --seed` + `npm run build` + `php artisan serve` (`SUPABASE_STORAGE_DRIVER=local`).
+2. **Supabase**: ikuti `docs/supabase-setup.md` — buat project, **nonaktifkan Data API**, siapkan koneksi `DB_CONNECTION=pgsql` (`DB_SSLMODE=require` atau `DB_URL`), buat **dua bucket privat** `quality-documents` dan `website-images`, isi variabel `SUPABASE_*`, lalu jalankan migration release (`php artisan migrate --force`, lihat `docs/database-migration.md`).
 3. **GitHub**: inisialisasi repo, pastikan `.gitignore` mengecualikan `.env`, `vendor/`, `node_modules/`, `public/build/`.
-4. **Vercel**: import repo, set Build Command `npm run build` & `php artisan optimize` (vendor diunggah / disiapkan pada environment), set Environment Variables dari `.env.example`, deploy dan uji publik + admin di internet.
+4. **Vercel**: ikuti `docs/vercel-deployment.md` — import repo dengan **Framework Preset = Container** (`Dockerfile` + `Caddyfile` FrankenPHP, `vercel.json`), isi Environment Variables (tanpa `.env` di image), deploy, lalu uji `/health`, halaman publik, unduhan dokumen, login admin/editor, CRUD, dan 403 editor di `/admin/pengguna`.

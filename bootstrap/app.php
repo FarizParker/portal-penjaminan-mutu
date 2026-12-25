@@ -11,6 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Vercel meneruskan request melalui proxy internal (X-Forwarded-Proto/Host).
+        // Tanpa ini Laravel dapat menganggap request sebagai HTTP biasa.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
         ]);

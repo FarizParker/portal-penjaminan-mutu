@@ -48,7 +48,7 @@ Buka `http://localhost:8000`.
 php artisan migrate:fresh --seed
 php artisan test
 ```
-Hasil aktual: **28 test lulus (185 assertion)** mencakup login admin/editor, 403 editor pada manajemen pengguna, akses & unduh dokumen publik, penolakan draft, pencarian/filter, validasi, CRUD, render seluruh halaman, integrasi Supabase Storage, dan pemetaan ikon konten.
+Hasil aktual: **48 test lulus (284 assertion)** mencakup health check `/health`, login admin/editor, 403 editor pada manajemen pengguna dan profil, akses & unduh dokumen publik, penolakan draft, pencarian/filter, validasi, CRUD (termasuk mode Supabase Storage via `Http::fake`), render seluruh halaman, seeder idempoten yang tidak menimpa data produksi, dan pemetaan ikon konten.
 
 ## 4. Supabase (Versi Online)
 
@@ -72,19 +72,22 @@ SUPABASE_STORAGE_DRIVER=supabase
 SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
 SUPABASE_ANON_KEY=<anon-key>
 SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
-SUPABASE_STORAGE_BUCKET=portal-assets
+SUPABASE_BUCKET_DOCUMENTS=quality-documents
+SUPABASE_BUCKET_IMAGES=website-images
 ```
 Kemudian jalankan (dari mesin/local dengan kredensial Supabase):
 ```bash
-php artisan migrate --seed --force
+php artisan migrate --force
+php artisan db:seed --force   # opsional, hanya untuk data awal
 ```
-Pastikan tabel `users`, `site_settings`, `news`, `announcements`, `study_programs`, `facilities`, `quality_documents` muncul di **Table Editor** Supabase.
+Pastikan tabel `users`, `site_settings`, `news`, `announcements`, `study_programs`, `facilities`, `quality_documents` muncul di **Table Editor** Supabase. Prosedur lengkap: `docs/supabase-setup.md` dan `docs/database-migration.md`.
 
 ### 4.3 Supabase Storage
-1. Buka **Storage → New bucket** dengan nama `portal-assets` dan **matikan opsi "Public bucket"** (bucket **private**).
-2. Aplikasi mengunggah berkas ke prefix `documents/`, `news/`, `study-programs/`, `facilities/` melalui `App\Services\PortalStorage` memakai `SUPABASE_SERVICE_ROLE_KEY`.
-3. Unduhan dokumen mengambil objek dari Storage dengan service role lalu mengirim header `Content-Disposition: attachment`; gambar ditampilkan lewat `/media/{path}` yang juga mengambil objek secara privat. Karena bucket private, berkas `draft` **tidak** dapat diakses melalui URL langsung.
-4. Untuk memindahkan berkas lama dari lokal: buka **Storage → Upload** pada bucket `portal-assets`, unggah isi `storage/app/private/` dengan struktur prefix yang sama (`documents/`, `news/`, dll.), lalu ubah `SUPABASE_STORAGE_DRIVER=supabase`.
+1. Buka **Storage → New bucket** dan buat **dua bucket privat** (matikan opsi "Public bucket"): `quality-documents` untuk dokumen mutu/akreditasi dan `website-images` untuk gambar website.
+2. Aplikasi memilih bucket otomatis dari prefix path melalui `App\Services\PortalStorage` memakai `SUPABASE_SERVICE_ROLE_KEY`: `documents/...` → `quality-documents`; `images/news/...`, `images/programs/...`, `images/facilities/...` → `website-images`.
+3. Unduhan dokumen mengambil objek dari bucket privat melalui endpoint `authenticated` lalu mengirim header `Content-Disposition: attachment`; gambar ditampilkan lewat `/media/{path}` yang juga mengambil objek secara privat. Karena bucket private, berkas `draft` **tidak** dapat diakses melalui URL langsung.
+4. Untuk memindahkan berkas lama dari lokal: unggah isi `storage/app/private/` ke bucket yang sesuai dengan struktur prefix yang sama (`documents/...` ke `quality-documents`, `images/...` ke `website-images`), lalu ubah `SUPABASE_STORAGE_DRIVER=supabase`.
+5. Validasi upload: dokumen `pdf, doc, docx, xls, xlsx, ppt, pptx, zip` maks. 10 MB; gambar `jpg, jpeg, png, webp` maks. 2 MB. Bila driver `supabase` dipilih tetapi URL/service role key kosong, aplikasi melempar error (tidak menulis ke disk lokal).
 
 > Verifikasi: `config/services.php` memiliki `'data_api_enabled' => false`.
 
@@ -101,13 +104,14 @@ Cek sebelum push:
 - Tidak ada API key, token, atau password asli di berkas mana pun.
 - `vendor/`, `node_modules/`, `public/build/` terabaikan (Vercel membangun ulang).
 
-## 6. Deploy ke Vercel
-1. Import repositori GitHub di Vercel → framework deteksi Laravel / PHP.
-2. Set **Build Command**: `composer install --no-dev --prefer-dist --optimize-autoloader && npm ci && npm run build && php artisan optimize` (juga tertuang di `vercel.json`).
-3. Set **Environment Variables** sesuai `.env.example` dengan nilai Supabase + `APP_KEY` yang di-generate (`php artisan key:generate`).
-4. Deploy → uji halaman publik (`/`, `/dokumen`, unduhan PDF), login admin/editor, CRUD, dan 403 editor di `/admin/pengguna`.
+## 6. Deploy ke Vercel (Container Runtime: Docker + FrankenPHP)
+1. Import repositori GitHub di Vercel dan pastikan **Framework Preset = Container** (dashboard: Settings → General → Framework Preset → Container, atau `vercel project update --framework container --yes`). `vercel.json` berisi `"framework": "container"`; Vercel membangun `Dockerfile` dan melayani `public/` lewat `Caddyfile` + FrankenPHP.
+2. **Build Command / Output Directory tidak diisi manual** untuk preset Container. Build image menjalankan `npm run build`, `composer install --no-dev`, `package:discover`, `route:cache`, dan `view:cache` (tanpa `config:cache` agar env var runtime terbaca, dan tanpa `.env` di image).
+3. Set **Environment Variables** di dashboard Vercel: `APP_KEY` (hasil `php artisan key:generate` di lokal), `APP_URL` (URL final `https://...vercel.app`), `APP_ENV=production`, `APP_DEBUG=false`, variabel PostgreSQL Supabase (`DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT=5432`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`), `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=database`, dan variabel Storage (`SUPABASE_STORAGE_DRIVER=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET_DOCUMENTS=quality-documents`, `SUPABASE_BUCKET_IMAGES=website-images`).
+4. Jalankan migration sekali sebagai **release step** dari lokal/CI dengan kredensial Supabase (`php artisan migrate --force`), **bukan** saat startup container.
+5. Deploy, lalu uji `/health` (`{"status":"ok"}`), halaman publik (`/`, `/dokumen`), unduhan PDF, login admin/editor, CRUD, dan 403 editor di `/admin/pengguna`.
 
-> Catatan: karena `.env` tidak diunggah, `APP_KEY` dan seluruh kredensial Supabase wajib diisi melalui Vercel Dashboard. Jika preset PHP Vercel perlu penyesuaian path, sesuaikan `builds`/`routes` pada `vercel.json` sesuai log build.
+> Catatan: karena `.env` tidak diunggah dan tidak masuk image, `APP_KEY` dan seluruh kredensial Supabase wajib diisi melalui Vercel Dashboard. Detail lengkap dan pemecahan masalah ada di `docs/vercel-deployment.md`; verifikasi online berstatus **MENUNGGU KONFIGURASI** sampai deployment benar-benar dijalankan dengan akun Vercel.
 
 ## 7. Daftar Bukti yang Dikumpulkan
 | No | Bukti | Lokasi / Tindakan |

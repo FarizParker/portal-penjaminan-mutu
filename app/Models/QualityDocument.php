@@ -34,9 +34,11 @@ class QualityDocument extends Model
         $like = '%'.str_replace(['%', '_'], ['\\%', '\\_'], trim($term)).'%';
 
         return $query->where(function (Builder $q) use ($like) {
-            $q->where('title', 'like', $like)
-                ->orWhere('document_number', 'like', $like)
-                ->orWhere('description', 'like', $like);
+            // whereLike(caseSensitive: false) memakai ILIKE di PostgreSQL
+            // sehingga pencarian tetap tidak peka huruf besar/kecil.
+            $q->whereLike('title', $like)
+                ->orWhereLike('document_number', $like)
+                ->orWhereLike('description', $like);
         });
     }
 

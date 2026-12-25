@@ -20,6 +20,11 @@ use App\Http\Controllers\PublicStudyProgramController;
 use Illuminate\Support\Facades\Route;
 
 // ---------------------------------------------------------------------------
+// Health check (tanpa login, tanpa query database)
+// ---------------------------------------------------------------------------
+Route::get('/health', fn () => response()->json(['status' => 'ok']))->name('health');
+
+// ---------------------------------------------------------------------------
 // Halaman Publik (tanpa login)
 // ---------------------------------------------------------------------------
 Route::get('/', HomeController::class)->name('home');

@@ -7,6 +7,7 @@ use App\Models\SiteSetting;
 use App\Services\PortalStorage;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PublicQualityDocumentController extends Controller
@@ -56,7 +57,7 @@ class PublicQualityDocumentController extends Controller
         ]);
     }
 
-    public function download(string $slug): StreamedResponse
+    public function download(string $slug): StreamedResponse|Response
     {
         $document = QualityDocument::published()->where('slug', $slug)->firstOrFail();
 

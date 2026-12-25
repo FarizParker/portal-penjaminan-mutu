@@ -25,7 +25,8 @@ Buat:
 ```
 
 ## Ringkasan Hasil Implementasi
-- **28 feature test** lulus (185 assertion) di `tests/Feature/`.
+- **48 feature test** lulus di `tests/Feature/` (termasuk health check `/health`, seeder idempoten yang tidak menimpa data produksi, dan integrasi Supabase Storage dua bucket via `Http::fake`).
 - `quality_documents` memiliki seluruh kolom sesuai PRD; slug unik; publikasi hanya lewat `published()`.
 - Unduhan dokumen draft mengembalikan `404`; editor pada `/admin/pengguna` dan `/admin/profil` mengembalikan `403`.
-- `PortalStorage` memisahkan penyimpanan lokal dan Supabase Storage; `data_api_enabled => false`.
+- `PortalStorage` memisahkan penyimpanan lokal dan Supabase Storage dua bucket privat (`quality-documents`, `website-images`), memakai endpoint `authenticated` untuk baca/unduh, dan melempar error bila mode Supabase tanpa kredensial; `data_api_enabled => false`.
+- Dokumentasi deployment terpisah: `docs/supabase-setup.md`, `docs/vercel-deployment.md`, `docs/database-migration.md`, `docs/prompt-deployment.md`.

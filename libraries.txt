@@ -23,7 +23,7 @@
 ## Database & Penyimpanan
 - MySQL (lokal / development)
 - PostgreSQL pada Supabase (online) — koneksi langsung via driver `pgsql` Laravel; **Supabase Data API nonaktif**
-- Supabase Storage REST API — unggah/unduh dokumen & gambar (bucket `portal-assets`)
+- Supabase Storage REST API — unggah/unduh/hapus berkas pada dua bucket privat: `quality-documents` (dokumen) dan `website-images` (gambar)
 - Disk privat Laravel `local` (`storage/app/private`) untuk mode development
 
 ## Deployment & Alat Bantu

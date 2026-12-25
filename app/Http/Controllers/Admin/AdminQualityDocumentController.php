@@ -80,14 +80,21 @@ class AdminQualityDocumentController extends Controller
             'published_at' => $validated['status'] === 'published' ? ($document->published_at ?? now()) : null,
         ];
 
+        $replacedFilePath = null;
+
         if ($request->hasFile('file')) {
-            $this->storage->delete($document->file_path);
+            $replacedFilePath = $document->file_path;
             $data['file_path'] = $this->storage->upload($request->file('file'), 'documents');
             $data['file_name'] = $request->file('file')->getClientOriginalName();
             $data['file_size'] = $request->file('file')->getSize();
         }
 
         $document->update($data);
+
+        // Hapus berkas lama setelah unggahan baru dan pembaruan database berhasil.
+        if ($replacedFilePath) {
+            $this->storage->delete($replacedFilePath);
+        }
 
         return redirect()->route('admin.documents.index')->with('success', 'Dokumen berhasil diperbarui.');
     }

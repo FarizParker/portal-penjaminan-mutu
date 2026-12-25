@@ -28,7 +28,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Editor Penjaminan Mutu', 'role' => 'editor', 'password' => 'password123']
         );
 
-        SiteSetting::current()->update([
+        $settings = SiteSetting::current();
+        $defaultSettings = [
             'site_name' => 'Portal Penjaminan Mutu',
             'institution_name' => 'Universitas Nusantara',
             'tagline' => 'Transparansi Mutu, Kemajuan Bersama',
@@ -39,14 +40,26 @@ class DatabaseSeeder extends Seeder
             'welcome_author' => 'Dr. H. Ahmad Fauzi, M.Pd.',
             'welcome_position' => 'Kepala Unit Penjaminan Mutu',
             'vision' => 'Menjadi perguruan tinggi yang berintegritas, unggul dalam mutu pendidikan, dan diakui secara nasional maupun internasional.',
-            "mission" => "1. Menyelenggarakan sistem penjaminan mutu internal yang efektif, transparan, dan berkelanjutan.\n2. Menetapkan serta mengevaluasi standar pendidikan sesuai kebutuhan pemangku kepentingan.\n3. Meningkatkan kapasitas sumber daya manusia dan tata kelola berbasis data.\n4. Mendukung akreditasi institusi dan program studi secara tepat waktu.\n5. Menyediakan akses informasi mutu yang terbuka bagi masyarakat.",
+            'mission' => "1. Menyelenggarakan sistem penjaminan mutu internal yang efektif, transparan, dan berkelanjutan.\n2. Menetapkan serta mengevaluasi standar pendidikan sesuai kebutuhan pemangku kepentingan.\n3. Meningkatkan kapasitas sumber daya manusia dan tata kelola berbasis data.\n4. Mendukung akreditasi institusi dan program studi secara tepat waktu.\n5. Menyediakan akses informasi mutu yang terbuka bagi masyarakat.",
             'history' => 'Unit Penjaminan Mutu dibentuk untuk mengoordinasikan penyusunan, penerapan, evaluasi, dan peningkatan standar mutu di seluruh unit kerja. Sejak saat itu, portal ini menjadi kanal resmi publikasi dokumen mutu dan akreditasi.',
             'address' => 'Jl. Pendidikan No. 10, Kampus Utama, Bandung 40132',
             'phone' => '(022) 250-1234',
             'email' => 'mutu@portal.ac.id',
             'office_hours' => 'Senin – Jumat, 08.00 – 16.00 WIB',
-            'updated_by' => $admin->id,
-        ]);
+        ];
+
+        // Hanya isi kolom yang masih kosong agar seeder aman dijalankan ulang
+        // dan tidak menimpa perubahan profil milik admin di produksi.
+        foreach ($defaultSettings as $key => $value) {
+            if (blank($settings->getAttribute($key))) {
+                $settings->setAttribute($key, $value);
+            }
+        }
+
+        if ($settings->isDirty()) {
+            $settings->updated_by = $admin->id;
+            $settings->save();
+        }
 
         $newsItems = [
             [

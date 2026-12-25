@@ -26,13 +26,16 @@ Akun uji: `admin@portal.ac.id` / `password123` (admin) · `editor@portal.ac.id` 
 ```bash
 php artisan test
 ```
-28 feature test lulus (185 assertion).
+48 test lulus (284 assertion) — mencakup health check, login/role, CRUD dokumen, seeder idempoten, dan integrasi Supabase Storage via `Http::fake`.
 
 ## Dokumentasi
 - [`docs/PRD.md`](docs/PRD.md) — Product Requirement Document
 - [`AGENTS.md`](AGENTS.md) — pedoman agen AI
 - [`docs/prompt-desain.md`](docs/prompt-desain.md), [`docs/prompt-frontend.md`](docs/prompt-frontend.md), [`docs/prompt-backend.md`](docs/prompt-backend.md)
 - [`docs/PANDUAN.md`](docs/PANDUAN.md) — instalasi, Supabase (Data API nonaktif), Storage, GitHub, Vercel
+- [`docs/supabase-setup.md`](docs/supabase-setup.md) — konfigurasi PostgreSQL + dua bucket Storage privat
+- [`docs/vercel-deployment.md`](docs/vercel-deployment.md) — deploy Docker + FrankenPHP di Vercel Container Runtime
+- [`docs/database-migration.md`](docs/database-migration.md) — migration release PostgreSQL & seeder aman
 - [`design/`](design/) — spesifikasi & tempat ekspor desain Stitch
 - [`libraries.txt`](libraries.txt) — daftar pustaka
 

@@ -35,9 +35,11 @@ resources/views/public/        # Halaman publik (tanpa login)
 resources/views/admin/         # Dashboard + CRUD
 resources/views/auth/          # login.blade.php
 routes/web.php                 # Rute publik, login, /admin/*
-tests/Feature/                 # 28 feature test
-docs/                          # PRD, prompt-*, PANDUAN
+tests/Feature/                 # 48 feature test (termasuk health check, seeder idempoten, integrasi Supabase Storage via Http::fake)
+docs/                          # PRD, prompt-*, PANDUAN, supabase-setup, vercel-deployment, database-migration
 design/                        # Ekspor desain Stitch / spesifikasi visual
+Dockerfile, Caddyfile,         # Vercel Container Runtime (FrankenPHP, doc root public, pdo_pgsql)
+.dockerignore, vercel.json     # framework = container; tanpa .env/secret di image
 ```
 
 ## 4. Konvensi Kode
